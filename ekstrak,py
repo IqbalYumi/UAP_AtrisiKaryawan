@@ -1,0 +1,76 @@
+import io
+import json
+import os
+import zipfile
+
+ZIP_PATH = "retrain_flask_v1-20261227T073854Z-1-001.zip"
+TARGET_DIR = "models"
+os.makedirs(TARGET_DIR, exist_ok=True)
+
+
+def extract_needed(zf: zipfile.ZipFile) -> list[str]:
+    extracted = []
+    for info in zf.infolist():
+        if info.is_dir():
+            continue
+        base = os.path.basename(info.filename)
+        is_model = (
+            (base.startswith("lgb_fold") and base.endswith(".txt"))
+            or (base.startswith("cat_fold") and base.endswith(".cbm"))
+            or (base.startswith("xgb_fold") and base.endswith(".json"))
+        )
+        is_json = base in ("metadata.json", "fe_artifacts.json", "dashboard_metrics.json")
+        if is_model or is_json:
+            dest = os.path.join(TARGET_DIR, base)
+            with zf.open(info) as src, open(dest, "wb") as dst:
+                dst.write(src.read())
+            extracted.append(base)
+    return extracted
+
+
+if not os.path.exists(ZIP_PATH):
+    raise FileNotFoundError(
+        f"File '{ZIP_PATH}' tidak ditemukan di folder ini ({os.getcwd()})."
+    )
+
+with zipfile.ZipFile(ZIP_PATH, "r") as zf:
+    print("=== ISI ZIP DARI GOOGLE DRIVE ===")
+    for name in sorted(zf.namelist()):
+        print("  -", name)
+
+    files = extract_needed(zf)
+
+    # Fallback jika 18 file berada di dalam flask_models_bundle.zip
+    if "metadata.json" not in files:
+        for info in zf.infolist():
+            if os.path.basename(info.filename) == "flask_models_bundle.zip":
+                print("\nMenemukan flask_models_bundle.zip, mengekstrak isinya...")
+                inner_bytes = io.BytesIO(zf.read(info))
+                with zipfile.ZipFile(inner_bytes, "r") as inner_zf:
+                    files = extract_needed(inner_zf)
+                break
+
+print(f"\n=== TEREKSTRAK KE '{TARGET_DIR}/' ({len(files)} file) ===")
+for f in sorted(files):
+    kb = os.path.getsize(os.path.join(TARGET_DIR, f)) / 1024
+    print(f"  - {f} ({kb:.1f} KB)")
+
+meta_path = os.path.join(TARGET_DIR, "metadata.json")
+if os.path.exists(meta_path):
+    with open(meta_path, "r", encoding="utf-8") as f:
+        meta = json.load(f)
+    n = meta["n_splits"]
+    expected = (
+        [f"lgb_fold{i}.txt" for i in range(n)]
+        + [f"cat_fold{i}.cbm" for i in range(n)]
+        + [f"xgb_fold{i}.json" for i in range(n)]
+        + ["fe_artifacts.json", "metadata.json", "dashboard_metrics.json"]
+    )
+    missing = [x for x in expected if not os.path.exists(os.path.join(TARGET_DIR, x))]
+    if missing:
+        print("\n[!] File berikut belum ada di zip:", missing)
+    else:
+        print(f"\n[OK] Lengkap {len(expected)} file! Siap jalankan app.py.")
+        print("Versi library saat training:", meta.get("lib_versions", {}))
+else:
+    print("\n[!] metadata.json tidak ditemukan. Cek daftar 'Isi zip dari Google Drive' di atas.")

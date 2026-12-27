@@ -1,0 +1,333 @@
+{
+  "raw_feature_cols": [
+    "age",
+    "job_level",
+    "monthly_income",
+    "stock_option_level",
+    "salary_hike_pct",
+    "years_at_company",
+    "total_working_years",
+    "years_since_promotion",
+    "num_prior_companies",
+    "commute_minutes",
+    "overtime_hours_per_week",
+    "business_travel_days_per_year",
+    "training_hours",
+    "manager_support_score",
+    "burnout_score",
+    "engagement_score",
+    "work_life_balance_score",
+    "performance_rating",
+    "last_review_score",
+    "perceived_ai_job_risk",
+    "gender",
+    "marital_status",
+    "education_level",
+    "department",
+    "job_role",
+    "work_mode",
+    "uses_ai_tools_at_work"
+  ],
+  "bool_cols": [
+    "uses_ai_tools_at_work"
+  ],
+  "cat_features": [
+    "gender",
+    "marital_status",
+    "education_level",
+    "department",
+    "job_role",
+    "work_mode"
+  ],
+  "cat_categories": {
+    "gender": [
+      "Female",
+      "Male",
+      "Non-binary",
+      "Prefer not to say"
+    ],
+    "marital_status": [
+      "Divorced",
+      "Married",
+      "Single"
+    ],
+    "education_level": [
+      "Bachelors",
+      "High School",
+      "Masters",
+      "PhD"
+    ],
+    "department": [
+      "Customer Support",
+      "Engineering",
+      "Finance",
+      "Human Resources",
+      "Marketing",
+      "Operations",
+      "Research & Development",
+      "Sales"
+    ],
+    "job_role": [
+      "Account Executive",
+      "Accountant",
+      "Content Strategist",
+      "Customer Success Manager",
+      "Data Engineer",
+      "Engineering Manager",
+      "Finance Manager",
+      "Financial Analyst",
+      "Growth Manager",
+      "HR Business Partner",
+      "HR Manager",
+      "Marketing Specialist",
+      "Operations Analyst",
+      "Operations Manager",
+      "Product Researcher",
+      "Program Manager",
+      "QA Engineer",
+      "R&D Manager",
+      "Recruiter",
+      "Research Scientist",
+      "Sales Development Rep",
+      "Sales Manager",
+      "Software Engineer",
+      "Support Specialist",
+      "Support Team Lead"
+    ],
+    "work_mode": [
+      "Hybrid",
+      "Onsite",
+      "Remote"
+    ]
+  },
+  "key_cols": {
+    "income": "monthly_income",
+    "age": "age",
+    "tenure": "years_at_company",
+    "total_work": "total_working_years",
+    "role_years": null,
+    "promo": null,
+    "dist": null,
+    "overtime": null,
+    "dept": "department",
+    "role": "job_role",
+    "level": "job_level"
+  },
+  "pos_score_cols": [
+    "engagement_score",
+    "work_life_balance_score",
+    "performance_rating"
+  ],
+  "score_minmax": {
+    "engagement_score": {
+      "min": 1.0,
+      "max": 10.0
+    },
+    "work_life_balance_score": {
+      "min": 1.0,
+      "max": 9.9
+    },
+    "performance_rating": {
+      "min": 2.0,
+      "max": 5.0
+    }
+  },
+  "stress_cols": [],
+  "global_income_mean": 6798.912019482942,
+  "group_means": {
+    "role": {
+      "col": "job_role",
+      "is_num": false,
+      "map": {
+        "Account Executive": 6182.006212717507,
+        "Accountant": 6370.405574583678,
+        "Content Strategist": 5875.890254550339,
+        "Customer Success Manager": 6200.050739665422,
+        "Data Engineer": 7372.539090909091,
+        "Engineering Manager": 9089.81568400973,
+        "Finance Manager": 7877.732798165138,
+        "Financial Analyst": 6082.807714786674,
+        "Growth Manager": 7234.929726715003,
+        "HR Business Partner": 5602.3884672029,
+        "HR Manager": 7009.680408858603,
+        "Marketing Specialist": 6191.6791465111655,
+        "Operations Analyst": 5678.95437654186,
+        "Operations Manager": 6894.209450917416,
+        "Product Researcher": 6573.200241331132,
+        "Program Manager": 6975.709663030696,
+        "QA Engineer": 6967.687689655172,
+        "R&D Manager": 8538.196109141867,
+        "Recruiter": 5380.391705069124,
+        "Research Scientist": 6652.063472589914,
+        "Sales Development Rep": 5883.377096966092,
+        "Sales Manager": 7599.702141251627,
+        "Software Engineer": 6961.456005841548,
+        "Support Specialist": 5049.863560821315,
+        "Support Team Lead": 6000.717990150815
+      }
+    },
+    "dept": {
+      "col": "department",
+      "is_num": false,
+      "map": {
+        "Customer Support": 5718.409894798863,
+        "Engineering": 7592.196585035092,
+        "Finance": 6729.10476848951,
+        "Human Resources": 6115.3242293131425,
+        "Marketing": 6559.714913021449,
+        "Operations": 6464.663261150351,
+        "Research & Development": 7150.982909334133,
+        "Sales": 6610.878594523941
+      }
+    },
+    "level": {
+      "col": "job_level",
+      "is_num": true,
+      "map": {
+        "1": 3969.4382467614137,
+        "2": 5485.104528085849,
+        "3": 7026.368614459145,
+        "4": 8611.365146886017,
+        "5": 10383.22730404663
+      }
+    }
+  },
+  "freq_maps": {
+    "gender": {
+      "Male": 0.5298082433767002,
+      "Female": 0.46120347754502355,
+      "Non-binary": 0.004594898590659565,
+      "Prefer not to say": 0.004393380487616641
+    },
+    "marital_status": {
+      "Married": 0.5305114129277436,
+      "Single": 0.41932201306580497,
+      "Divorced": 0.050166574006451435
+    },
+    "education_level": {
+      "Bachelors": 0.5879226341989083,
+      "Masters": 0.31761968531733387,
+      "High School": 0.055514664372313983,
+      "PhD": 0.038943016111443796
+    },
+    "department": {
+      "Engineering": 0.32459850019079906,
+      "Sales": 0.16619955437344305,
+      "Customer Support": 0.15039110233260777,
+      "Operations": 0.12282456920145951,
+      "Marketing": 0.07616098009258399,
+      "Finance": 0.06614796002223845,
+      "Research & Development": 0.06196610208249665,
+      "Human Resources": 0.03171123170437151
+    },
+    "job_role": {
+      "Software Engineer": 0.08612111952596083,
+      "QA Engineer": 0.08289397146446492,
+      "Engineering Manager": 0.0816662831629481,
+      "Data Engineer": 0.07388997111573857,
+      "Sales Manager": 0.06040540868871742,
+      "Account Executive": 0.05774136795061806,
+      "Support Team Lead": 0.055721899300975146,
+      "Support Specialist": 0.05331797412850566,
+      "Sales Development Rep": 0.048049919321298463,
+      "Operations Analyst": 0.045767476693216555,
+      "Operations Manager": 0.04182858384224991,
+      "Customer Success Manager": 0.0413497996967224,
+      "Program Manager": 0.03524565914284775,
+      "Growth Manager": 0.033313372083882985,
+      "Accountant": 0.024202181254814638,
+      "Product Researcher": 0.022504284046197667,
+      "Research Scientist": 0.022134119587416696,
+      "Financial Analyst": 0.022008349423815438,
+      "Marketing Specialist": 0.02156815385121104,
+      "Content Strategist": 0.021279454157489972,
+      "Finance Manager": 0.019940287756417496,
+      "R&D Manager": 0.017337702893714207,
+      "HR Business Partner": 0.012615604933048826,
+      "HR Manager": 0.012584162392148511,
+      "Recruiter": 0.006512893585578735
+    },
+    "work_mode": {
+      "Hybrid": 0.5146143500898256,
+      "Onsite": 0.2809119480226215,
+      "Remote": 0.2044737018875529
+    }
+  },
+  "raw_defaults": {
+    "age": 35.0,
+    "job_level": 3.0,
+    "monthly_income": 6405.0,
+    "stock_option_level": 1.0,
+    "salary_hike_pct": 11.8,
+    "years_at_company": 7.0,
+    "total_working_years": 11.9,
+    "years_since_promotion": 1.4,
+    "num_prior_companies": 2.0,
+    "commute_minutes": 35.0,
+    "overtime_hours_per_week": 5.4,
+    "business_travel_days_per_year": 7.0,
+    "training_hours": 23.0,
+    "manager_support_score": 6.8,
+    "burnout_score": 3.9,
+    "engagement_score": 6.6,
+    "work_life_balance_score": 6.3,
+    "performance_rating": 4.0,
+    "last_review_score": 8.5,
+    "perceived_ai_job_risk": 4.9,
+    "gender": "Male",
+    "marital_status": "Married",
+    "education_level": "Bachelors",
+    "department": "Engineering",
+    "job_role": "Software Engineer",
+    "work_mode": "Hybrid",
+    "uses_ai_tools_at_work": 1
+  },
+  "feature_cols": [
+    "age",
+    "job_level",
+    "monthly_income",
+    "stock_option_level",
+    "salary_hike_pct",
+    "years_at_company",
+    "total_working_years",
+    "years_since_promotion",
+    "num_prior_companies",
+    "commute_minutes",
+    "overtime_hours_per_week",
+    "business_travel_days_per_year",
+    "training_hours",
+    "manager_support_score",
+    "burnout_score",
+    "engagement_score",
+    "work_life_balance_score",
+    "performance_rating",
+    "last_review_score",
+    "perceived_ai_job_risk",
+    "gender",
+    "marital_status",
+    "education_level",
+    "department",
+    "job_role",
+    "work_mode",
+    "uses_ai_tools_at_work",
+    "income_per_age",
+    "income_per_tenure",
+    "income_per_exp",
+    "loyalty_ratio",
+    "overall_score_mean",
+    "overall_score_std",
+    "overall_score_min",
+    "income_diff_role",
+    "income_ratio_role",
+    "income_diff_dept",
+    "income_ratio_dept",
+    "income_diff_level",
+    "income_ratio_level",
+    "gender_freq",
+    "marital_status_freq",
+    "education_level_freq",
+    "department_freq",
+    "job_role_freq",
+    "work_mode_freq"
+  ]
+}
